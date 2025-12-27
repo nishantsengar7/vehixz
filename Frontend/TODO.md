@@ -1,0 +1,8 @@
+- [x] Add WhyPartnerWithUs component to App.jsx
+- [x] Include WhyPartnerWithUs in App return statement after About
+- [x] Add OurCapabilities component to App.jsx
+- [x] Include OurCapabilities in App return statement after WhyPartnerWithUs
+- [x] Add Footer component to App.jsx
+- [x] Include Footer in App return statement after OurCapabilities
+- [x] Enhance Footer with detailed sections: company name, services, about, and contact
+- [ ] Test the app to verify the new sections
