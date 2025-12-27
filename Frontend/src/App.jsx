@@ -50,7 +50,7 @@ function NavBar() {
   const isHome = location.pathname === "/";
 
   const navLinks = [
-    { name: "Home", href: "/", isLink: true },
+    { name: "Home", href: isHome ? "#home" : "/", isLink: !isHome },
     { name: "About", href: "/about", isLink: true },
     { name: "Capabilities", href: isHome ? "#capabilities" : "/#capabilities", isLink: false },
     { name: "Contact", href: isHome ? "#contact" : "/#contact", isLink: false },
