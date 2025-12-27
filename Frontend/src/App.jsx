@@ -8,19 +8,31 @@ import rdServiceImg from "../images/rd_service.png";
 import techDrivelineImg from "../images/tech_driveline.png";
 import techBatteryImg from "../images/tech_battery.png";
 import techAdasImg from "../images/tech_adas.png";
-
+import { Routes, Route, Link, useLocation } from "react-router-dom";
+import AboutPage from "./AboutPage";
 function App() {
   return (
     <div className="font-sans antialiased text-secondary overflow-x-hidden">
       <NavBar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+      </Routes>
+      <Footer />
+    </div>
+  );
+}
+
+function HomePage() {
+  return (
+    <>
       <Hero />
       <About />
       <Services />
       <EVTechFocus />
       <WhyPartnerWithUs />
       <OurCapabilities />
-      <Footer />
-    </div>
+    </>
   );
 }
 
@@ -34,11 +46,14 @@ function NavBar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Capabilities", href: "#capabilities" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/", isLink: true },
+    { name: "About", href: "/about", isLink: true },
+    { name: "Capabilities", href: isHome ? "#capabilities" : "/#capabilities", isLink: false },
+    { name: "Contact", href: isHome ? "#contact" : "/#contact", isLink: false },
   ];
 
   return (
@@ -58,13 +73,23 @@ function NavBar() {
         <ul className="hidden md:flex space-x-8">
           {navLinks.map((link) => (
             <li key={link.name}>
-              <a
-                href={link.href}
-                className={`text-lg font-medium transition-colors hover:text-accent ${scrolled ? "text-secondary" : "text-white"
-                  }`}
-              >
-                {link.name}
-              </a>
+              {link.isLink ? (
+                <Link
+                  to={link.href}
+                  className={`text-lg font-medium transition-colors hover:text-accent ${scrolled ? "text-secondary" : "text-white"
+                    }`}
+                >
+                  {link.name}
+                </Link>
+              ) : (
+                <a
+                  href={link.href}
+                  className={`text-lg font-medium transition-colors hover:text-accent ${scrolled ? "text-secondary" : "text-white"
+                    }`}
+                >
+                  {link.name}
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -94,13 +119,23 @@ function NavBar() {
             <ul className="flex flex-col p-6 space-y-4">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="block text-lg font-medium text-secondary hover:text-primary"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {link.name}
-                  </a>
+                  {link.isLink ? (
+                    <Link
+                      to={link.href}
+                      className="block text-lg font-medium text-secondary hover:text-primary"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {link.name}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      className="block text-lg font-medium text-secondary hover:text-primary"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {link.name}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -148,13 +183,13 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
-          <a
-            href="#about"
+          <Link
+            to="/about"
             className="inline-flex items-center px-8 py-4 bg-primary text-white text-lg font-semibold rounded-full shadow-lg hover:bg-green-600 transition-all transform hover:scale-105 active:scale-95 group"
           >
             Get Started
             <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </a>
+          </Link>
         </motion.div>
       </div>
 
